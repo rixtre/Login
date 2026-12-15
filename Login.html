@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+
+    <h2>Login</h2>
+
+    <form autocomplete="off">
+        <label for="username">Username:</label>
+        <input type="text" id="username" autocomplete="off"><br><br>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" autocomplete="new-password">
+        <input type="checkbox" id="showPass" onclick="togglePassword()">
+        <label for="showPass">Show Password</label><br><br>
+
+        <button type="button" id="loginBtn" onclick="login()">Login</button>
+        <button type="button" onclick="resetAll()">Reset</button>
+    </form>
+
+    <p id="errorMessage"></p>
+    <p id="attemptsDisplay">Attempts left: 3</p>
+
+    <script>
+        let attempts = 3;
+
+        function togglePassword() {
+            password.type = showPass.checked ? "text" : "password";
+        }
+
+        function resetAll() {
+            attempts = 3;
+            username.value = "";
+            password.value = "";
+            password.type = "password";
+            showPass.checked = false;
+            errorMessage.textContent = "";
+            attemptsDisplay.textContent = "Attempts left: 3";
+            loginBtn.disabled = false;
+        }
+
+        function login() {
+            if (username.value === "krrsvillanueva2007@gmail.com" && password.value === "KingRenzoRian6700!") {
+                errorMessage.style.color = "green";
+                errorMessage.textContent = "Login successful!";
+            } else {
+                attempts--;
+                errorMessage.style.color = "red";
+                errorMessage.textContent = "Invalid credential";
+                attemptsDisplay.textContent = "Attempts left: " + attempts;
+                if (attempts === 0) loginBtn.disabled = true;
+            }
+        }
+    </script>
+
+</body>
+</html>
